@@ -1,5 +1,5 @@
 /*
- * Torre Multiversal · beta · HUD compacto para celular (?hud=1)
+ * Torre Multiversal · beta · HUD compacto para celular (activo por defecto)
  *
  * Problema: en un teléfono vertical los paneles superiores (vida, meta, expedición,
  * eco, objetivo, avisos) llegaban a ocupar ~240 px de 860 de alto.
@@ -9,13 +9,13 @@
  *   fila 3 · una sola línea de chips: meta · expedición · eco (texto recortado; al tocar
  *            se abre el mismo detalle de siempre)
  * Los avisos bajan justo debajo de esa fila y la telemetría (?tel=1) va abajo al centro.
- * Solo se aplica en pantallas de hasta 520 px de ancho. Sin ?hud=1 no cambia nada.
+ * Solo se aplica en pantallas de hasta 520 px de ancho. Con ?hud=0 no cambia nada.
  */
 (function (root) {
   'use strict';
   if (!root.document || !root.location) return;
   const q = new URLSearchParams(root.location.search);
-  if (q.get('hud') !== '1') return;
+  if (q.get('hud') === '0') return;
   const S = 'env(safe-area-inset-top,0px)';
   const css = `
 @media (max-width:520px) {

@@ -18,7 +18,7 @@
  *    pensada para plantarla en la granja más adelante.
  *  - Las flores y matas fijas del mapa se reemplazan por estas plantas vivas:
  *    todo lo que parece planta se puede cortar.
- * Activación: /beta/?veg=1. Configuración: window.__TM_VEG_CONFIG__.
+ * Activación por defecto en /beta/; desactivar con ?veg=0. Configuración: window.__TM_VEG_CONFIG__.
  */
 (function (root) {
   'use strict';
@@ -1091,8 +1091,8 @@
   root.__TM_VEG_API__ = API;
   /**
    * Telemetría en pantalla (?tel=1): FPS y tiempo de cuadro medidos dentro del juego, más el
-   * estado de la vegetación. Funciona con la vegetación activada (?veg=1&tel=1) y desactivada
-   * (?tel=1) para comparar en el mismo celular. No cambia nada del juego.
+   * estado de la vegetación. Funciona con la vegetación activada (?tel=1) y desactivada
+   * (?veg=0&tel=1) para comparar en el mismo celular. No cambia nada del juego.
    */
   class Tel {
     constructor(app) {
@@ -1133,7 +1133,7 @@
   root.__TM_VEG_INSTALL__ = function (app) {
     const q = new URLSearchParams(root.location ? root.location.search : '');
     try {
-      if (q.get('veg') === '1') {
+      if (q.get('veg') !== '0') {
         const cfg = Object.assign({}, DEF, root.__TM_VEG_CONFIG__ || {});
         new Veg(app, cfg);
       }

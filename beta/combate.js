@@ -20,7 +20,7 @@
  *  - Efectos de control (aturdir, enraizar, ralentizar) y curación: solo cuando esta
  *    partida es la que manda (solitario o anfitrión), sobre las criaturas del mundo.
  *  - Guardado en `progress.habilidades` (normalizado también por beta/game.js).
- * Activación: /beta/?combate=1.
+ * Activación por defecto en /beta/; desactivar con ?combate=0.
  */
 (function (root) {
   'use strict';
