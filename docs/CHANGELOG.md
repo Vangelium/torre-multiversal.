@@ -2,6 +2,13 @@
 
 Este documento registra cambios relevantes de la versión web pública de **Torre Multiversal**. Las instrucciones de publicación están en [PUBLICACION.md](PUBLICACION.md).
 
+## Beta · 28 de noviembre de 2026 · Rey Slime y glitch por defecto
+
+- Rey Slime y glitch habilitados por defecto en `/beta/`, con interruptores independientes `?rey=0` y `?glitch=0`. Los enlaces con `=1` siguen funcionando; no se cambian las restricciones de cada sistema ni las demás banderas.
+- Renovada la versión de `game.js` en `beta/index.html`: `beta-defaults-20261128-v2`. Corregida la nota de banderas en `docs/ESTADO_Y_RUTA_PROTOTIPO_2026-11-16.md`.
+- Verificación en V8 con adaptadores de pruebas Node: 78/81 pruebas JavaScript existentes aprobadas; los mismos tres fallos preexistentes de vegetación, sin regresiones nuevas detectadas en esta suite. Comprobadas 12 combinaciones de arranque con objetos simulados. Pendientes las pruebas nativas en Node y la integración con Playwright/Chromium.
+- Sin cambios en producción ni eliminación de ramas.
+
 ## Beta · 28 de noviembre de 2026
 
 - Vegetación dinámica, combate de habilidades y HUD compacto habilitados por defecto en `/beta/`. Los parámetros anteriores con `=1` siguen funcionando.

@@ -15,7 +15,7 @@
  * Peligro: si sigues quieto, «el Olvido» te va borrando (daño creciente).
  *
  * Solo visual en cooperativo; recompensa y peligro solo en partida individual.
- * No se activa en menús, combate, jefe ni cinemáticas. Se activa con ?glitch=1.
+ * No se activa en menús, combate, jefe ni cinemáticas. Activo por defecto en /beta/; se desactiva con ?glitch=0.
  */
 (function (root) {
   'use strict';

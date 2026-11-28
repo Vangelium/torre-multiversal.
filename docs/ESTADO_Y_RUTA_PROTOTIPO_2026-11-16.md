@@ -75,7 +75,7 @@ Casi todo eso ya existe. Faltan las uniones.
 
 ### Etapa 2 · Una sola beta, todo encendido
 1. Pasar la v12.5 a `main:beta/`.
-2. Encender por defecto lo que apruebes: el HUD compacto y la vegetación, esta última solo si el Android aguanta. El glitch y el Rey Slime ya no dependen de banderas en el código actual.
+2. Encender por defecto lo que apruebes: el HUD compacto y la vegetación, esta última solo si el Android aguanta. Corrección (28-11): el glitch y el Rey Slime sí dependían de banderas (?rey=1, ?glitch=1); desde este commit vienen encendidos por defecto.
 3. Hacer una prueba física corta en dos celulares (sección 4), arreglar lo que falle y repetir.
 
 ### Etapa 3 · Cerrar el ciclo de juego
