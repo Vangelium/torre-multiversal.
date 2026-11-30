@@ -2,6 +2,17 @@
 
 Este documento registra cambios relevantes de la versión web pública de **Torre Multiversal**. Las instrucciones de publicación están en [PUBLICACION.md](PUBLICACION.md).
 
+## Pruebas · 30 de noviembre de 2026 · Suite completa en verde
+
+- Autor: Claude (primer paquete del modo autónomo; prioridad «lo que está roto», sin comentarios de Yonnah ni propuesta de Nyra pendientes). Publica: Nyra.
+- Causa de los 3 fallos de vegetación: cuando se pasaron a `main` la vegetación v14 «Flora», el combate v15 «Esencias» y el HUD compacto, solo se copiaron los archivos de `beta/`; sus pruebas quedaron en las ramas `feature/coop-v17-beta-20261117` y `feature/vegetacion-v12-beta-20261116`, y en `main` seguían las pruebas de la v12.
+- Traídas a `main`, sin cambios, desde esas ramas: `tests/vegetacion/sim.test.cjs` (actualizada para «Flora»), `tests/vegetacion/flora.test.cjs`, `tests/combate/esencias.test.cjs` y la evidencia `docs/evidencias/vegetacion-v2-flora/resultados.json` que usa una de ellas. También `tests/hud/hud.test.cjs`.
+- Ajustadas a la decisión del 28-11 (módulos encendidos por defecto) dos pruebas que todavía exigían `?combate=1` y `?hud=1`. Ahora comprueban que vienen encendidos, que `=0` los apaga y que los enlaces viejos con `=1` siguen funcionando.
+- Nueva `tests/beta-flags/interruptores.test.cjs`: ejecuta el bloque real de `beta/game.js` que enciende Rey Slime, glitch, vegetación y combate, y comprueba que cada `=0` apaga solo su módulo, que `?tel=1` sigue cargando la vegetación, que sin el almacenamiento aislado de la beta no se instala nada, que cada script lleva versión para la caché y que la raíz no carga módulos de la beta.
+- Cómo correr todo: `node --test "tests/**/*.test.cjs"` desde la raíz (Node 22, sin instalar nada) y, para el navegador, `python test_dos_celulares.py 8770` dentro de `tests/beta-sync` (instrucciones en su README).
+- Resultado: 108 de 108 pruebas en Node 22 con `node --test "tests/**/*.test.cjs"` (antes 78 de 81). Prueba de dos celulares en Chromium (`tests/beta-sync`, 412×860 táctil, Supabase imitado): 28 de 28, sin errores de JavaScript, con todos los módulos encendidos. Comprobado además que las pruebas nuevas fallan si se vuelve a apagar por defecto el Rey Slime o el HUD compacto.
+- Sin cambios en `beta/`, en la raíz ni en Supabase: el juego no cambia.
+
 ## Beta · 28 de noviembre de 2026 · Rey Slime y glitch por defecto
 
 - Rey Slime y glitch habilitados por defecto en `/beta/`, con interruptores independientes `?rey=0` y `?glitch=0`. Los enlaces con `=1` siguen funcionando; no se cambian las restricciones de cada sistema ni las demás banderas.
