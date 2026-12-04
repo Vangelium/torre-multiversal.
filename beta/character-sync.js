@@ -92,6 +92,7 @@ async function progressSig(data){
  var copy=JSON.parse(JSON.stringify(data)),p=copy.progress||{};
  delete p.clock;delete p.playSec;
  if(p.expeditions&&p.expeditions.active)delete p.expeditions.active.seconds;
+ if(p.expedicion&&typeof p.expedicion==="object")delete p.expedicion.clock;
  return sha(copy);
 }
 

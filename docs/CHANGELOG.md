@@ -2,6 +2,19 @@
 
 Este documento registra cambios relevantes de la versión web pública de **Torre Multiversal**. Las instrucciones de publicación están en [PUBLICACION.md](PUBLICACION.md).
 
+## Beta · 4 de diciembre de 2026 · Loop de expedición: botín, refugio, mesa, refuerzos y huerto
+
+- Autor: Claude (pedido directo de Yonnah del 29-11: loop de expedición). Publica: Nyra.
+- Nuevo módulo `beta/expedicion.js`: las criaturas sueltan 14 materiales nuevos (botín personal, 55 % de día y 70 % de noche, nunca más de 4 vencidas seguidas sin nada; los élites sueltan 3). Junto al campamento del Valle del Alba aparece un refugio con cabaña sólida, mesa de trabajo y huerto, con su marca en el mapa.
+- Mesa de trabajo: 4 consumibles (ungüento de savia, tónicos de furia, coraza y cazador; hasta 9 de cada uno) y refuerzos de 6 ranuras en niveles I a V que no se pierden al cambiar de equipo. Huerto: 6 a 12 surcos para plantar las 31 especies; los pétalos solo salen de ahí.
+- Un solo botón ✚: el del Oficio. Tocar usa lo elegido (la venda si no eliges nada); mantener pulsado abre la lista; V usa y X cambia. La venda de fibra sigue igual que el 1-12 y no se repite en la mesa. Con `?oficio=0` la expedición muestra su propio botón.
+- Cooperativo: cada celular decide su botín; las curas del invitado pasan por el anfitrión y la coraza llega al anfitrión. El refugio queda en el mismo lugar para todos y la huella del mundo no cambia.
+- `beta/game.js`: registra los 15 materiales nuevos (grupo «Botín de criaturas» en la bolsa), valida y guarda `progress.expedicion`, e instala el módulo solo en la beta. `?exp=0` lo apaga.
+- `beta/character-sync.js`: la nube ignora el reloj del huerto al comparar versiones, igual que el reloj del motor. Así un celular encendido sin jugar no sube versiones nuevas.
+- `beta/index.html`: carga `expedicion.js` después de `crafteo.js` y antes del motor; versiones `expedicion-20261204-v1` para `expedicion.js`, `game.js` y `character-sync.js`.
+- Diseño completo: `docs/LOOP_EXPEDICION_BETA_2026-12-04.md`.
+- Pruebas: 145 de 145 con `node --test "tests/**/*.test.cjs"` (124 que ya existían + 21 nuevas en `tests/expedicion/reglas.test.cjs`). En Chromium: 28 de 28 en `tests/expedicion/test_navegador.py` (incluye cooperativo con dos pestañas), 29 de 29 en `tests/crafteo/test_oficio_navegador.py` y 28 de 28 en `tests/beta-sync/test_dos_celulares.py`, sin errores de JavaScript. Pendiente: Android real y sala cooperativa real.
+
 ## Beta · 1 de diciembre de 2026 · Oficio etapa 1: Vendas de fibra
 
 - Autor: Claude (ruta del prototipo, etapa 3.1 «crafteo mínimo»; sin comentarios de Yonnah ni propuesta de Nyra pendientes, y nada roto). Publica: Nyra.
