@@ -32,7 +32,10 @@ GROUP = """(far)=>{const s=window.__TM.app.session,av=s.avatar,out=[];
     if(out.length<3&&!e.hidden&&!e.high){e.x=av.x+far+[0,1.1,-0.9][out.length];e.y=av.y+[0,0.8,-0.7][out.length];
       e.hp=Math.max(e.hp,50);e.maxHp=Math.max(e.maxHp||0,e.hp);out.push(e.id);}
     else if(Math.hypot(e.x-av.x,e.y-av.y)<20){e.x+=30;e.y+=30;}
-    if('homeX' in e){e.homeX=e.x;e.homeY=e.y;}}return out}"""
+    if('homeX' in e){e.homeX=e.x;e.homeY=e.y;}}
+  const pins=out.map(id=>{const e=s.world.entities.find(q=>q.id===id);return [id,e.x,e.y];});
+  clearInterval(window.__tmPin);window.__tmPin=setInterval(()=>{for(const [id,x,y] of pins){const e=s.world.entities.find(q=>q.id===id);if(e&&!e.dead){e.x=x;e.y=y;e.vx=0;e.vy=0;}}},40);
+  return out}"""
 HP = "(ids)=>ids.map(i=>{const e=window.__TM.app.session.world.entities.find(q=>q.id===i);return e?{hp:Math.round(e.hp),dead:!!e.dead}:null})"
 STATE = """()=>{const F=window.__TM_FX__,D=window.__TM_DEFINITIVA__,v=window.__TM.app.view;return {
   cine:document.getElementById('tm-cine').classList.contains('on'),title:document.querySelector('#tm-cine-title b').textContent,
@@ -156,6 +159,8 @@ with sync_playwright() as p:
       if(out.length<3&&!e.hidden&&!e.high){e.x=gp.x+4.4+[0,1,-0.8][out.length];e.y=gp.y+[0,0.7,-0.6][out.length];e.hp=Math.max(e.hp,50);out.push(e.id);}
       else if(Math.hypot(e.x-gp.x,e.y-gp.y)<22){e.x+=30;e.y+=30;}
       if('homeX' in e){e.homeX=e.x;e.homeY=e.y;}}
+      const pins=out.map(id=>{const e=s.world.entities.find(q=>q.id===id);return [id,e.x,e.y];});
+      clearInterval(window.__tmPin);window.__tmPin=setInterval(()=>{for(const [id,x,y] of pins){const e=s.world.entities.find(q=>q.id===id);if(e&&!e.dead){e.x=x;e.y=y;e.vx=0;e.vy=0;}}},40);
       const a=s.avatar;a.x=gp.x-2.5;a.y=gp.y+2.5;return out}""", gp)
     H.pg.wait_for_timeout(1500); ch0 = h(HP, cids)
     hc0 = h("window.__TM_DEFINITIVA__.charge")

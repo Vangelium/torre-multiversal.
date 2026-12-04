@@ -2,6 +2,17 @@
 
 Este documento registra cambios relevantes de la versión web pública de **Torre Multiversal**. Las instrucciones de publicación están en [PUBLICACION.md](PUBLICACION.md).
 
+## Beta · 4 de diciembre de 2026 · Menos texto, sin «null» y aviso de versión
+
+- Autor: Claude (pedido directo de Yonnah del 4-12, después de jugar en cooperativo con su hijo: «tiene mucho texto, aparecen algunos null, y él no tiene actualizado el HUD ni la ulti»). Publica: Nyra.
+- Arreglo: con una habilidad al nivel máximo, cada esencia mostraba «Esencia de limo · 124/null para Salto pegajoso undefined». Ahora la esencia solo se avisa la primera vez («junta 3 para aprender…») y cuando falta 1 para subir; el orbe que vuela hacia ti ya muestra las demás (`beta/combate.js`).
+- Nuevo `beta/avisos.js`: un aviso repetido no se apila (queda uno con «×3»), hay 2 a la vez como máximo y duran 3 s como máximo (reglas 7 y 8 del mapa del HUD). Un aviso con un valor vacío («null», «undefined», «NaN») no se muestra y queda anotado en la consola. El recuadro «Tu siguiente meta» se oculta cuando ya no quedan metas. Se apaga con `?avisos=0`.
+- Las recolecciones dicen «(en tu bolsa)» solo las 3 primeras veces por sesión; después, «+1 rocío» (`beta/expedicion.js` y `beta/vegetacion.js`).
+- Versión al día: si se publica otra versión mientras juegas, aparece «Hay una versión nueva del juego · Actualizar» (guarda y recarga). En cooperativo cada celular anuncia su versión (`['xw', versión]`): si la del compañero es distinta, o si no anuncia ninguna porque tiene una versión anterior o el juego oficial, aparece «Eithan tiene una versión anterior del juego: que cierre la pestaña y abra la beta de nuevo».
+- `beta/index.html`: carga `avisos.js` después de `definitivas.js`; versiones `avisos-20261204-v1` para `avisos.js`, `combate.js`, `expedicion.js` y `vegetacion.js`.
+- `tests/definitivas/test_navegador.py`: las criaturas quedan fijas durante la prueba de área. Una de cada varias veces una criatura caminaba fuera del círculo antes del impacto y la prueba fallaba sin que el juego tuviera un error.
+- Pruebas: 167 de 167 con `node --test "tests/**/*.test.cjs"` (9 nuevas en `tests/avisos/reglas.test.cjs`). En Chromium: 16 de 16 en `tests/avisos/test_navegador.py` (incluye cooperativo con 3 pestañas), 27 de 27 en Definitivas, 28 de 28 en la expedición, 29 de 29 en las vendas y 28 de 28 en dos celulares, sin errores de JavaScript.
+
 ## Beta · 4 de diciembre de 2026 · Definitivas (Zenith del mago) y motor de efectos
 
 - Autor: Claude (pedido directo de Yonnah del 4-12: «así es como quiero que se vean los poderes», con video de referencia). Publica: Nyra.

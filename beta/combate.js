@@ -267,8 +267,20 @@
   }
   /** Daño de una habilidad a nivel `lv` con el multiplicador de poder del personaje. */
   function skillDamage(sk, lv, power = 1) { return Math.max(1, Math.round(scale(sk, lv).dmg * power)); }
+  /**
+   * Qué aviso dar al recibir esencia (null = ninguno: el orbe que vuela hacia ti ya lo muestra).
+   * Solo se avisa con la primera esencia de una especie y cuando falta 1 para el siguiente nivel.
+   * Con la habilidad al máximo no hay aviso (antes salía «124/null para … undefined»).
+   */
+  function essenceNote(r, name) {
+    if (!r || !r.skill || r.learned || r.levelUp || r.next == null || !(r.after < r.next)) return null;
+    const left = r.next - r.after, lv = levelOf(r.after), sk = r.skill.name;
+    if (r.before === 0) return 'Esencia de ' + name + ': junta ' + r.next + ' para aprender ' + sk;
+    if (left === 1) return 'Falta 1 esencia de ' + name + (lv ? ' para ' + sk + ' ' + ROMAN[lv + 1] : ' para aprender ' + sk);
+    return null;
+  }
 
-  const API = { NEED, MAX_LV, SLOTS, ROMAN, DROP, SKILLS, BY_ID, BY_SPECIES, TECH_OF, COMBO, CRIT, levelOf, scale, comboTier, critChance, normalize, addEssence, equip, skillDamage,
+  const API = { NEED, MAX_LV, SLOTS, ROMAN, DROP, SKILLS, BY_ID, BY_SPECIES, TECH_OF, COMBO, CRIT, levelOf, scale, comboTier, critChance, normalize, addEssence, equip, skillDamage, essenceNote,
     ROLES, NODE, EFFECTS, CAP, xpFor, levelFromXp, pointsFor, spentOf, canRaise, modsOf, techLevel, raise, resetRole, syncTech };
   if (typeof module !== 'undefined' && module.exports) { module.exports = API; return; }
   if (!root.document) return;
@@ -1422,7 +1434,7 @@
         try { this.app.audio && this.app.audio.play('levelup'); } catch (_) { /* nada */ }
       } else {
         const name = { limo: 'limo', gotita: 'gotita', lanudo: 'lanudo', escarabajo: 'escarabajo', avispa: 'avispa', buho: 'búho', conejo: 'conejo', liebre: 'liebre', tejon: 'tejón', retono: 'retoño', halcon: 'halcón', jabali: 'jabalí', zorro: 'zorro', seta: 'seta', bellotero: 'bellotero', lobo: 'lobo', armino: 'armiño', golem: 'gólem', espiritu: 'espíritu', escorpion: 'escorpión', gusano: 'gusano', salamandra: 'salamandra', buitre: 'buitre' }[species] || species;
-        this.toast('Esencia de ' + name + ' · ' + r.after + '/' + r.next + (levelOf(r.after) ? ' para ' + sk.name + ' ' + ROMAN[levelOf(r.after) + 1] : ' para aprender ' + sk.name), 'gold', 2600);
+        const note = essenceNote(r, name); if (note) this.toast(note, 'gold', 2600);
       }
     }
 

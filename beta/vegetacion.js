@@ -964,7 +964,8 @@
       this._gainT = setTimeout(() => {
         const txt = Object.entries(this.gain).map(([k, n]) => '+' + n + ' ' + (MAT_NAMES[k] || k)).join(' · ');
         this.gain = {};
-        try { a.ui && a.ui.toast && a.ui.toast(txt + ' (en tu bolsa)', 'gold', 2600); if (a.audio) a.audio.play('click'); } catch (_) { /* nada */ }
+        this._bagHint = (this._bagHint | 0) + 1;   // las 3 primeras veces explica dónde quedó; después, solo «+1 fibra»
+        try { a.ui && a.ui.toast && a.ui.toast(txt + (this._bagHint <= 3 ? ' (en tu bolsa)' : ''), 'gold', 2600); if (a.audio) a.audio.play('click'); } catch (_) { /* nada */ }
         try { if (a.gearScreen && a.gearScreen.refresh) a.gearScreen.refresh(); } catch (_) { /* nada */ }
       }, 700);
     }

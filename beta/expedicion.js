@@ -1080,7 +1080,8 @@
       clearTimeout(this._gainT);
       this._gainT = setTimeout(() => {
         const txt = Object.entries(this.gain).map(([k, q]) => '+' + q + ' ' + matName(k).toLowerCase()).join(' · '); this.gain = {};
-        this.toast(txt + ' (en tu bolsa)', 'gold', 2400); this.save(); this.checkNew();
+        this._bagHint = (this._bagHint | 0) + 1;   // las 3 primeras veces explica dónde quedó; después, solo «+1 vellón»
+        this.toast(txt + (this._bagHint <= 3 ? ' (en tu bolsa)' : ''), 'gold', 2400); this.save(); this.checkNew();
       }, 650);
     }
     /** Recetas nuevas y cosas que ya alcanza para hacer en el refugio. */
