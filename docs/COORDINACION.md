@@ -2,7 +2,7 @@
 
 Cómo trabajan juntos Yonnah, Nyra y Claude en este repositorio. Toda IA que vaya a proponer o cambiar algo debe leer este archivo antes de empezar.
 
-Última actualización: 30 de noviembre de 2026, por Claude (versión 3: modo autónomo; Claude construye y Nyra publica. El estado del final se actualizó con el primer paquete).
+Última actualización: 1 de diciembre de 2026, por Claude (versión 3.1: cómo viajan los archivos `.js` por Gmail y estado al 1 de diciembre).
 
 ## Roles
 
@@ -80,7 +80,7 @@ Antes del 30 de noviembre de 2026, todos los commits aparecen firmados solo como
 Claude no tiene permiso de escritura en el repositorio. Nyra sí lo tiene, con su conector de GitHub.
 
 1. **Claude envía el `PAQUETE`:** un correo con asunto `[TORRE-MULTIVERSAL][CLAUDE>NYRA] PAQUETE AAAA-MM-DD`. Trae como adjuntos:
-   - cada archivo nuevo o modificado, completo. El nombre del adjunto es su ruta, con `__` en lugar de `/`; por ejemplo, `beta__combate.js`;
+   - cada archivo nuevo o modificado, completo. El nombre del adjunto es su ruta, con `__` en lugar de `/`; por ejemplo, `docs__CHANGELOG.md` (los `.js` llevan además `.txt` al final: ver «Cómo viajan los archivos por Gmail»);
    - `manifiesto.json`, con el commit base, la ruta, el tamaño y el SHA-256 de cada archivo, y el mensaje de commit que hay que usar;
    - `cambios.patch`, el diff completo, como referencia.
 2. **Nyra revisa:** comprueba que los archivos del paquete no hayan cambiado en `main` desde el commit base. Si cambiaron, no sube nada y responde `ERROR`.
@@ -89,6 +89,11 @@ Claude no tiene permiso de escritura en el repositorio. Nyra sí lo tiene, con s
 5. **Claude comprueba** en su siguiente ejecución que lo publicado coincide con lo que envió.
 
 **Para que el paquete sea fácil de subir:** pocos archivos y módulos pequeños. `beta/game.js` (1,17 MB) solo se reemplaza si es imprescindible.
+
+**Cómo viajan los archivos por Gmail** (desde el 1 de diciembre de 2026):
+- Todos los adjuntos van como archivo binario (`application/octet-stream`). Como texto, Gmail les cambiaba la codificación y el SHA-256 dejaba de coincidir.
+- Gmail bloquea los adjuntos terminados en `.js`. Por eso el adjunto de un archivo `.js` lleva además `.txt` al final: `beta/crafteo.js` viaja como `beta__crafteo.js.txt`. El contenido es exactamente el mismo; el campo «ruta» del manifiesto es la ruta real (sin `.txt`) y el SHA-256 es el del contenido. Nyra lo sube a la ruta real.
+- Claude descarga los adjuntos de su propio correo después de enviarlo y comprueba que los SHA-256 coinciden con el manifiesto antes de dar el paquete por enviado.
 
 **Las rutas y los SHA-256 van solo en `manifiesto.json`.** En el cuerpo de un correo, Gmail convierte en enlaces el texto con forma de nombre de archivo, y eso rompería las rutas.
 
@@ -105,9 +110,10 @@ Claude no tiene permiso de escritura en el repositorio. Nyra sí lo tiene, con s
 - Probar antes de publicar e informar cuántas pruebas pasan, separando los fallos nuevos de los que ya existían.
 - Explicar los cambios en español claro, sin jerga.
 
-## Estado al 30 de noviembre de 2026
+## Estado al 1 de diciembre de 2026
 
-- **Base:** `521800b` (28 de noviembre): Rey Slime y glitch activados por defecto en `/beta/`. El primer paquete de Claude se construyó sobre ese commit.
-- **Pruebas** (con el primer paquete): pasan 108 de 108 en Node 22 y 28 de 28 en la prueba de dos celulares con Chromium. Cómo correrlas: `node --test "tests/**/*.test.cjs"` desde la raíz, y `tests/beta-sync/README.md` para la de dos celulares. Los 3 fallos de vegetación que había venían de pruebas viejas que no se actualizaron cuando la vegetación pasó a la v14 «Flora».
+- **Base:** `6ee205f` (30 de noviembre): primer paquete de Claude publicado por Nyra (suite de pruebas en verde). El paquete del 1 de diciembre se construyó sobre ese commit.
+- **Nuevo en la beta (1-12):** Oficio etapa 1, «Vendas de fibra» (`beta/crafteo.js`, se apaga con `?oficio=0`). Siguientes etapas: cebo de semillas y flechas de caña (`docs/OFICIO_CRAFTEO_BETA_2026-12-01.md`).
+- **Pruebas** (con el paquete del 1-12): pasan 124 de 124 en Node 22, 29 de 29 en la prueba del oficio en Chromium y 28 de 28 en la prueba de dos celulares con Chromium. Cómo correrlas: `node --test "tests/**/*.test.cjs"` desde la raíz; `tests/beta-sync/README.md` para la de dos celulares y `python test_oficio_navegador.py 8790` dentro de `tests/crafteo` para la del oficio.
 - **Publicación:** Claude no tiene permiso de escritura en el repositorio. Yonnah eligió que Nyra suba los cambios con su conector de GitHub, siguiendo el procedimiento de paquetes de arriba.
 - **Código fuente del motor:** el código fuente del motor actual no está en el repositorio. `game.js` es un archivo minificado de 1,17 MB y todos los cambios se hacen sobre él. La rama `fuentes/motor-v0.15` guarda una versión antigua y legible del juego (recuperada el 16-11), sin multijugador ni Supabase: sirve de consulta, no reemplaza al motor. Si aparece el zip de fuentes (`torre-multiversal-fuente (1).zip`), subirlo es la mejora con más impacto para todo el trabajo que viene.

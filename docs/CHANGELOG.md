@@ -2,6 +2,17 @@
 
 Este documento registra cambios relevantes de la versión web pública de **Torre Multiversal**. Las instrucciones de publicación están en [PUBLICACION.md](PUBLICACION.md).
 
+## Beta · 1 de diciembre de 2026 · Oficio etapa 1: Vendas de fibra
+
+- Autor: Claude (ruta del prototipo, etapa 3.1 «crafteo mínimo»; sin comentarios de Yonnah ni propuesta de Nyra pendientes, y nada roto). Publica: Nyra.
+- Nuevo módulo `beta/crafteo.js` («Oficio v1 · Kit de campo»): con 3 fibras de pasto te vendas y recuperas el 30 % de tu vida en 4 s (recarga de 15 s). Botón ✚ debajo de las ranuras de habilidad, con el número de vendas que alcanzan, y tecla V. Primera vez: aviso que explica la receta.
+- No gasta nada si la vida está llena, si ya te estás vendando, en recarga, enredado o derribado, o sin fibra suficiente; siempre explica el motivo.
+- Guardado: la fibra gastada sale de `progress.materials`, que el motor ya guarda y sube a la nube. No se creó ningún objeto nuevo: el formato del guardado no cambia y `beta/game.js` no se tocó.
+- Cooperativo: la curación usa el camino de curas del combate «Esencias» (el anfitrión aplica y limita la del invitado). Si el anfitrión no la acepta, el invitado no gasta fibra.
+- `beta/index.html`: carga `crafteo.js?v=oficio-20261201-v1` después de `combate.js` y antes de `game.js`. Se apaga con `?oficio=0`. Solo se instala con el almacenamiento aislado de la beta.
+- Diseño y etapas siguientes (cebo de semillas, flechas de caña): `docs/OFICIO_CRAFTEO_BETA_2026-12-01.md`.
+- Pruebas: 124 de 124 con `node --test "tests/**/*.test.cjs"` (108 que ya existían + 16 nuevas en `tests/crafteo/oficio.test.cjs`). En Chromium (412×860 táctil y 860×412): 29 de 29 en `tests/crafteo/test_oficio_navegador.py`, incluido un cooperativo con la red de prueba del motor (dos pestañas), y 28 de 28 en la prueba de dos celulares de `tests/beta-sync`, sin errores de JavaScript. Pendiente: Android real y sala cooperativa real.
+
 ## Pruebas · 30 de noviembre de 2026 · Suite completa en verde
 
 - Autor: Claude (primer paquete del modo autónomo; prioridad «lo que está roto», sin comentarios de Yonnah ni propuesta de Nyra pendientes). Publica: Nyra.
