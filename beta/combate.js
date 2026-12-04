@@ -684,7 +684,7 @@
           for (let i = 1; i <= n; i++) this.at(i * 0.07, () => { const x = fx0 + ux * st * i, y = fy0 + uy * st * i, z = T.surfaceAt(x, y); if (z === z) this.spikesAt(x, y, z, col, 2, 0.25); }); break;
         }
         case 'tormenta': for (let i = 0; i < 3; i++) this.at(i * 0.22, () => this.ring(fx0, fy0, z0, sk.r, col, 0.22)); break;
-        case 'meteoro': this.markAt(tx, ty, Z, sk.r, col, sk.delay + 0.1); this.fall(tx, ty, Z, ART.meteor(col), sk.delay, () => { this.ring(tx, ty, Z, sk.r * 1.2, col, 0.4); this.spark(tx, ty, Z, col, 18); this.zoneAt(tx, ty, Z, sk.r, sk.zone || 3, 0, 0, sk, 'fire', false, true); }); break;
+        case 'meteoro': this.meteorFx(tx, ty, Z, sk, sk.zone || 3, null); break;
         case 'danza': for (let i = 0; i < 4; i++) this.at(i * 0.2, () => this.spark(tx + (this.rng() - 0.5), ty + (this.rng() - 0.5) * 0.6, Z, col, 6)); break;
         case 'manada': for (let i = 0; i < 6; i++) this.at(0.3 + i * 0.8, () => { const list = this.inRange(fx0, fy0, sk.r); const e = list.length ? list[Math.floor(this.rng() * list.length)] : null; if (e) this.leap({ x: fx0, y: fy0, z: z0 }, e, ART.wolf(col), 0.28, () => this.spark(e.x, e.y, e.z, col, 4)); }); break;
         default: this.ring(fx0, fy0, z0, 1.2, col, 0.4);
@@ -1138,15 +1138,43 @@
     }
     meteoro(sk, S, dmg) {
       const t = this.target(sk.range); if (!t) { this.toast('Elige un objetivo para el ' + sk.name); return false; }
-      const x = t.x, y = t.y, z = t.z || 0;
-      this.markAt(x, y, z, sk.r, sk.col, sk.delay + 0.1);
-      this.fall(x, y, z, ART.meteor(sk.col), sk.delay, () => {
+      const x = t.x, y = t.y, z = t.z || 0, zd = sk.zone * (1 + 0.1 * (S.lv - 1)), zdps = Math.round(sk.zdps * (1 + 0.25 * (S.lv - 1)));
+      this.meteorFx(x, y, z, sk, zd, () => {
         for (const q of this.inRange(x, y, sk.r)) this.hit(q, dmg, { heavy: true, stun: 0.6, element: sk.element, splash: q.id !== t.id });
-        this.ring(x, y, z, sk.r * 1.2, sk.col, 0.4); this.ring(x, y, z, sk.r * 0.6, sk.col, 0.3); this.spark(x, y, z, sk.col, 22); this.puffs(x, y, z, ['#2a2018', '#5a4a3a', '#8a7a6a'], 8, sk.r, 0.9);
-        this.zoneAt(x, y, z, sk.r, sk.zone * (1 + 0.1 * (S.lv - 1)), Math.round(sk.zdps * (1 + 0.25 * (S.lv - 1))), 0, sk, 'fire');
+        if (root.__TM_FX__) this.zones.push({ x, y, r: sk.r, left: zd, tick: 0.2, dps: zdps, slow: 0, element: sk.element || null });
+        else this.zoneAt(x, y, z, sk.r, zd, zdps, 0, sk, 'fire');
         this.shake(0.24, 0.3);
       });
       return true;
+    }
+    /** Meteoro a la vista (propio o de un compañero): con el motor de efectos, runas de fuego, luz, cráter y llamas. */
+    meteorFx(x, y, z, sk, zoneDur, onImpact) {
+      const F = root.__TM_FX__, col = sk.col;
+      if (!F) {
+        this.markAt(x, y, z, sk.r, col, sk.delay + 0.1);
+        this.fall(x, y, z, ART.meteor(col), sk.delay, () => {
+          this.ring(x, y, z, sk.r * 1.2, col, 0.4); this.ring(x, y, z, sk.r * 0.6, col, 0.3); this.spark(x, y, z, col, 22); this.puffs(x, y, z, ['#2a2018', '#5a4a3a', '#8a7a6a'], 8, sk.r, 0.9);
+          if (onImpact) onImpact(); else this.zoneAt(x, y, z, sk.r, zoneDur, 0, 0, sk, 'fire', false, true);
+        });
+        return;
+      }
+      const seed = Math.floor(this.rng() * 1e9) + 1, d = sk.delay;
+      const c = F.runes({ x, y, z, r: sk.r, dur: d + 0.2, draw: 0.28, spin: 0.09, style: 1, seed, pal: ['#8a2a0c', '#e0561a', '#ffe890'] });
+      const L = F.light(x, y, z + 3.2, 6, [1.7, 0.75, 0.25], 0);
+      F.track(d, k => { L.i = 0.3 + 0.7 * k; L.z = z + 3.2 * (1 - k * k); c.pulse = k * 0.6; if (this.rng() < 0.45) F.embers(x + 0.2, y, z + 3.2 * (1 - k * k), 1, 0.25, { r: 0.25, seed: seed + Math.floor(k * 99) }); });
+      this.fall(x, y, z, ART.meteor(col), d, () => {
+        c.gone = true; F.unlight(L);
+        F.blast(x, y, z, sk.r * 0.8, { seed, life: 0.9 });
+        F.shock(x, y, z, 0.2, sk.r * 1.7, 0.38, { w: 2.2, pal: ['#e0561a', '#ffe890'] });
+        F.debris(x, y, z, 10, { seed, power: 0.75 });
+        F.smoke(x, y, z, 4, { seed, r: sk.r * 0.6 });
+        F.crater(x, y, z, sk.r * 0.7, Math.max(6, zoneDur + 2), { seed, cool: Math.max(2.5, zoneDur * 0.8) });
+        F.flames(x, y, z, sk.r * 0.95, zoneDur, { seed: seed + 1, n: 14, spread: 0.5 });
+        const L2 = F.light(x, y, z + 0.8, 8, [2.2, 1.1, 0.35], 1);
+        F.track(0.55, k => { L2.i = 1 - k; if (k >= 1) F.unlight(L2); });
+        F.shake(0.38); F.sfx.boom(0.55);
+        if (onImpact) onImpact();
+      });
     }
     santuario(sk, S) {
       if (!this.authority() && !this.hostOk()) { this.toast('El anfitrión de esta sala no tiene el combate nuevo: la curación no surte efecto'); return false; }

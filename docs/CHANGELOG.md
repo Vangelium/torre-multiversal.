@@ -2,6 +2,16 @@
 
 Este documento registra cambios relevantes de la versión web pública de **Torre Multiversal**. Las instrucciones de publicación están en [PUBLICACION.md](PUBLICACION.md).
 
+## Beta · 4 de diciembre de 2026 · Definitivas (Zenith del mago) y motor de efectos
+
+- Autor: Claude (pedido directo de Yonnah del 4-12: «así es como quiero que se vean los poderes», con video de referencia). Publica: Nyra.
+- Nuevo `beta/efectos.js`: motor de efectos en pixel art. Incluye círculos de runas, eclipse y sol, haces de luz, bola de fuego, ondas, cráter con lava, llamas que se esparcen, escombros, brasas y humo. También oscurece la luz del mundo y suma luces de color, y agrega al filtro del motor un tinte, un destello y una onda. Trae temblor y paneo de cámara, barras de cine y sonido sintetizado con el volumen de efectos. Se apaga con `?efectos=0`.
+- Nuevo `beta/definitivas.js`: Definitivas que se cargan peleando, con botón ☀ junto a las habilidades y tecla Y. Se apagan con `?definitiva=0`. La primera es **Zenith**: eclipse, silencio, el sol cae, 120 × poder de daño en un círculo de 3,4, aturde y deja el suelo ardiendo. La puede usar cualquier rol; el mago tiene afinidad (+20 % de daño y se carga un 25 % más rápido). El compañero ve exactamente lo mismo, con el aviso «… USÓ SU DEFINITIVA». El daño del invitado lo valida el anfitrión.
+- `beta/combate.js`: el Meteoro (cada 14 s) usa el motor de efectos (runas de fuego, luz, cráter y llamas) sin tomar la pantalla. Mismo daño, área y tiempos. Sin el motor, vuelve a sus efectos de antes.
+- `beta/index.html`: carga `efectos.js` y `definitivas.js` después de `expedicion.js` y antes del motor. `beta/game.js` no cambia.
+- Diseño completo: `docs/DEFINITIVAS_Y_EFECTOS_BETA_2026-12-04.md`.
+- Pruebas: 158 de 158 con `node --test "tests/**/*.test.cjs"` (13 nuevas en `tests/definitivas/reglas.test.cjs`). En Chromium: 27 de 27 en `tests/definitivas/test_navegador.py` (incluye cooperativo con dos pestañas), 28 de 28 en la expedición, 29 de 29 en las vendas y 28 de 28 en dos celulares, sin errores de JavaScript. Pendiente: Android real y sala cooperativa real.
+
 ## Beta · 4 de diciembre de 2026 · Loop de expedición: botín, refugio, mesa, refuerzos y huerto
 
 - Autor: Claude (pedido directo de Yonnah del 29-11: loop de expedición). Publica: Nyra.
